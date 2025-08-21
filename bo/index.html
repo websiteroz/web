@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير الويبهوكات | الإصدار الأسطوري</title>
+    <style>
+        :root {
+            --primary: #0d1117;
+            --secondary: #161b22;
+            --accent: #58a6ff;
+            --text: #f0f6fc;
+            --danger: #f85149;
+            --success: #3fb950;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            font-size: 1.2rem;
+        }
+        
+        .card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-left: 10px;
+        }
+        
+        textarea, input[type="text"], input[type="number"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #388bfd;
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.4);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #da3633;
+            box-shadow: 0 0 15px rgba(248, 81, 73, 0.4);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #2ea043;
+            box-shadow: 0 0 15px rgba(63, 185, 80, 0.4);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .speed-control label {
+            margin-bottom: 0;
+            margin-left: 10px;
+        }
+        
+        .progress {
+            height: 10px;
+            background-color: #0d1117;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(13, 17, 23, 0.6);
+            border-radius: 8px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+        
+        .webhook-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #0d1117;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+        }
+        
+        .webhook-item {
+            padding: 8px;
+            margin-bottom: 8px;
+            background-color: rgba(22, 27, 34, 0.7);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .webhook-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .remove-webhook {
+            color: var(--danger);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .log-container {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: #0d1117;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .log-success {
+            color: var(--success);
+            background-color: rgba(63, 185, 80, 0.1);
+        }
+        
+        .log-error {
+            color: var(--danger);
+            background-color: rgba(248, 81, 73, 0.1);
+        }
+        
+        .log-info {
+            color: var(--accent);
+        }
+        
+        .glowing-border {
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px rgba(88, 166, 255, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(88, 166, 255, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(88, 166, 255, 0.5); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مدير الويبهوكات الإسطوري</h1>
+            <p class="subtitle">أرسل آلاف الرسائل إلى ويبهوكات متعددة بضغطة زر!</p>
+        </header>
+        
+        <div class="card">
+            <h2 class="card-title"><i>🔗</i> إدارة الويبهوكات</h2>
+            <div class="form-group">
+                <label for="webhookUrls">روابط الويبهوكات (سطر واحد لكل ويبهوك)</label>
+                <textarea id="webhookUrls" placeholder="https://discord.com/api/webhooks/..." class="glowing-border"></textarea>
+            </div>
+            <button id="addWebhooks" class="btn btn-primary">إضافة الويبهوكات</button>
+            
+            <div class="webhook-list" id="webhookList">
+                <div class="webhook-item">
+                    <span>لم يتم إضافة ويبهوكات بعد</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i>✉️</i> محتوى الرسالة</h2>
+            <div class="form-group">
+                <label for="messageContent">محتوى الرسالة</label>
+                <textarea id="messageContent" placeholder="اكتب محتوى الرسالة هنا..." class="glowing-border"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="imageUpload">صورة مرفقة (اختياري)</label>
+                <input type="file" id="imageUpload" accept="image/*">
+                <img id="imagePreview" class="image-preview" alt="معاينة الصورة">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i>⚡</i> إعدادات الإرسال</h2>
+            <div class="form-group">
+                <label for="messageCount">عدد الرسائل المراد إرسالها</label>
+                <input type="number" id="messageCount" value="1000" min="1" class="glowing-border">
+            </div>
+            
+            <div class="speed-control">
+                <label for="sendSpeed">سرعة الإرسال:</label>
+                <input type="range" id="sendSpeed" min="1" max="10" value="5">
+                <span id="speedValue">متوسطة</span>
+            </div>
+            
+            <div class="progress">
+                <div class="progress-bar" id="sendProgress" style="width: 0%"></div>
+            </div>
+            
+            <button id="startSending" class="btn btn-success pulse">بدء الإرسال!</button>
+            <button id="stopSending" class="btn btn-danger">إيقاف الإرسال</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="sentCount">0</div>
+                <div class="stat-label">تم إرسالها</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="successCount">0</div>
+                <div class="stat-label">ناجحة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="failedCount">0</div>
+                <div class="stat-label">فاشلة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="remainingCount">0</div>
+                <div class="stat-label">متبقية</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title"><i>📊</i> سجل الإرسال</h2>
+            <div class="log-container" id="logContainer">
+                <div class="log-entry log-info">جاهز للبدء. قم بإضافة ويبهوكات وتكوين الرسالة.</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>مدير الويبهوكات الإسطوري - الإصدار 1.0 | تم التطوير بأحدث التقنيات</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // العناصر الرئيسية
+            const webhookUrls = document.getElementById('webhookUrls');
+            const addWebhooksBtn = document.getElementById('addWebhooks');
+            const webhookList = document.getElementById('webhookList');
+            const messageContent = document.getElementById('messageContent');
+            const imageUpload = document.getElementById('imageUpload');
+            const imagePreview = document.getElementById('imagePreview');
+            const messageCount = document.getElementById('messageCount');
+            const sendSpeed = document.getElementById('sendSpeed');
+            const speedValue = document.getElementById('speedValue');
+            const sendProgress = document.getElementById('sendProgress');
+            const startSendingBtn = document.getElementById('startSending');
+            const stopSendingBtn = document.getElementById('stopSending');
+            const sentCount = document.getElementById('sentCount');
+            const successCount = document.getElementById('successCount');
+            const failedCount = document.getElementById('failedCount');
+            const remainingCount = document.getElementById('remainingCount');
+            const logContainer = document.getElementById('logContainer');
+            
+            // المتغيرات العامة
+            let webhooks = [];
+            let isSending = false;
+            let sendInterval;
+            let totalSent = 0;
+            let totalSuccess = 0;
+            let totalFailed = 0;
+            let totalToSend = 0;
+            let imageBase64 = null;
+            
+            // إعداد سرعة الإرسال
+            sendSpeed.addEventListener('input', function() {
+                const speed = parseInt(this.value);
+                let speedText;
+                
+                switch(speed) {
+                    case 1: speedText = "بطيئة جداً"; break;
+                    case 2: speedText = "بطيئة"; break;
+                    case 3: speedText = "متوسطة بطيئة"; break;
+                    case 4: speedText = "متوسطة"; break;
+                    case 5: speedText = "متوسطة سريعة"; break;
+                    case 6: speedText = "سريعة"; break;
+                    case 7: speedText = "سريعة جداً"; break;
+                    case 8: speedText = "فائقة السرعة"; break;
+                    case 9: speedText = "فائقة السرعة جداً"; break;
+                    case 10: speedText = "الحد الأقصى"; break;
+                    default: speedText = "متوسطة";
+                }
+                
+                speedValue.textContent = speedText;
+            });
+            
+            // معالجة رفع الصورة وعرض معاينة
+            imageUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // التحقق من حجم الصورة (لا تزيد عن 8MB)
+                    if (file.size > 8 * 1024 * 1024) {
+                        addLog("حجم الصورة كبير جداً! الحد الأقصى هو 8MB", "error");
+                        this.value = '';
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        imageBase64 = event.target.result;
+                        imagePreview.src = imageBase64;
+                        imagePreview.style.display = 'block';
+                        addLog("تم تحميل الصورة بنجاح!", "success");
+                    };
+                    reader.onerror = function() {
+                        addLog("فشل تحميل الصورة!", "error");
+                        imageBase64 = null;
+                        imagePreview.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imageBase64 = null;
+                    imagePreview.style.display = 'none';
+                }
+            });
+            
+            // إضافة ويبهوكات
+            addWebhooksBtn.addEventListener('click', function() {
+                const urls = webhookUrls.value.split('\n').filter(url => url.trim() !== '');
+                
+                if (urls.length === 0) {
+                    addLog("لم تقم بإدخال أي عناوين ويبهوك!", "error");
+                    return;
+                }
+                
+                // التحقق من صحة عناوين الويبهوك
+                const validUrls = [];
+                const invalidUrls = [];
+                
+                urls.forEach(url => {
+                    const trimmedUrl = url.trim();
+                    if (isValidWebhookUrl(trimmedUrl)) {
+                        if (!webhooks.includes(trimmedUrl)) {
+                            webhooks.push(trimmedUrl);
+                            validUrls.push(trimmedUrl);
+                        }
+                    } else {
+                        invalidUrls.push(trimmedUrl);
+                    }
+                });
+                
+                updateWebhookList();
+                
+                if (validUrls.length > 0) {
+                    addLog(`تم إضافة ${validUrls.length} ويبهوك صالح!`, "success");
+                }
+                
+                if (invalidUrls.length > 0) {
+                    addLog(`تم تجاهل ${invalidUrls.length} ويبهوك غير صالح!`, "error");
+                }
+            });
+            
+            // التحقق من صحة رابط الويبهوك
+            function isValidWebhookUrl(url) {
+                try {
+                    const parsedUrl = new URL(url);
+                    return parsedUrl.protocol === 'https:' && 
+                          (parsedUrl.hostname.includes('discord.com') || 
+                           parsedUrl.hostname.includes('discordapp.com')) &&
+                          parsedUrl.pathname.includes('/api/webhooks/');
+                } catch (e) {
+                    return false;
+                }
+            }
+            
+            // تحديث قائمة الويبهوكات
+            function updateWebhookList() {
+                webhookList.innerHTML = '';
+                
+                if (webhooks.length === 0) {
+                    webhookList.innerHTML = '<div class="webhook-item"><span>لم يتم إضافة ويبهوكات بعد</span></div>';
+                    return;
+                }
+                
+                webhooks.forEach((webhook, index) => {
+                    const webhookItem = document.createElement('div');
+                    webhookItem.className = 'webhook-item';
+                    
+                    const shortenedUrl = webhook.length > 50 ? webhook.substring(0, 50) + '...' : webhook;
+                    
+                    webhookItem.innerHTML = `
+                        <span title="${webhook}">${shortenedUrl}</span>
+                        <span class="remove-webhook" data-index="${index}">✕</span>
+                    `;
+                    
+                    webhookList.appendChild(webhookItem);
+                });
+                
+                // إضافة مستمعي الأحداث لأزالة الحذف
+                document.querySelectorAll('.remove-webhook').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        const removedWebhook = webhooks[index];
+                        webhooks.splice(index, 1);
+                        updateWebhookList();
+                        addLog(`تم حذف الويبهوك: ${removedWebhook.substring(0, 30)}...`, "info");
+                    });
+                });
+            }
+            
+            // بدء الإرسال
+            startSendingBtn.addEventListener('click', function() {
+                if (webhooks.length === 0) {
+                    addLog("يجب إضافة ويبهوك واحد على الأقل!", "error");
+                    return;
+                }
+                
+                if (!messageContent.value.trim() && !imageBase64) {
+                    addLog("يجب كتابة محتوى الرسالة أو إضافة صورة!", "error");
+                    return;
+                }
+                
+                const count = parseInt(messageCount.value);
+                if (isNaN(count) || count < 1) {
+                    addLog("عدد الرسائل غير صحيح!", "error");
+                    return;
+                }
+                
+                isSending = true;
+                totalToSend = count * webhooks.length;
+                totalSent = 0;
+                totalSuccess = 0;
+                totalFailed = 0;
+                
+                updateCounters();
+                
+                addLog(`بدأ الإرسال إلى ${webhooks.length} ويبهوك بإجمالي ${totalToSend} رسالة`, "info");
+                
+                // حساب الفاصل الزمني بناء على السرعة (أسرع = فاصل أقل)
+                const speed = parseInt(sendSpeed.value);
+                const interval = 1100 - (speed * 100); // من 1000ms إلى 100ms
+                
+                sendInterval = setInterval(sendMessages, interval);
+                
+                startSendingBtn.disabled = true;
+                stopSendingBtn.disabled = false;
+            });
+            
+            // إيقاف الإرسال
+            stopSendingBtn.addEventListener('click', function() {
+                isSending = false;
+                clearInterval(sendInterval);
+                
+                addLog("تم إيقاف الإرسال!", "info");
+                
+                startSendingBtn.disabled = false;
+                stopSendingBtn.disabled = true;
+            });
+            
+            // إرسال الرسائل
+            function sendMessages() {
+                if (!isSending) return;
+                
+                if (totalSent >= totalToSend) {
+                    stopSendingBtn.click();
+                    addLog("تم إكمال إرسال جميع الرسائل!", "success");
+                    return;
+                }
+                
+                // إرسال رسالة إلى كل ويبهوك
+                webhooks.forEach(webhook => {
+                    if (totalSent >= totalToSend) return;
+                    
+                    const payload = {};
+                    
+                    // إضافة محتوى النص إذا موجود
+                    if (messageContent.value.trim()) {
+                        payload.content = messageContent.value;
+                    }
+                    
+                    // إضافة الصورة إذا تم تحميلها
+                    if (imageBase64) {
+                        payload.embeds = [
+                            {
+                                image: {
+                                    url: imageBase64
+                                }
+                            }
+                        ];
+                    }
+                    
+                    fetch(webhook, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    })
+                    .then(response => {
+                        totalSent++;
+                        if (response.ok) {
+                            totalSuccess++;
+                            addLog(`تم إرسال الرسالة ${totalSent}/${totalToSend} إلى ${getDomainFromUrl(webhook)}`, "success");
+                        } else {
+                            totalFailed++;
+                            addLog(`فشل الإرسال إلى ${getDomainFromUrl(webhook)} (${response.status})`, "error");
+                        }
+                        updateCounters();
+                    })
+                    .catch(error => {
+                        totalSent++;
+                        totalFailed++;
+                        addLog(`خطأ في الإرسال إلى ${getDomainFromUrl(webhook)}: ${error.message}`, "error");
+                        updateCounters();
+                    });
+                });
+            }
+            
+            // تحديث العدادات وشريط التقدم
+            function updateCounters() {
+                sentCount.textContent = totalSent;
+                successCount.textContent = totalSuccess;
+                failedCount.textContent = totalFailed;
+                remainingCount.textContent = totalToSend - totalSent;
+                
+                const progress = (totalSent / totalToSend) * 100;
+                sendProgress.style.width = `${progress}%`;
+            }
+            
+            // إضافة سجل
+            function addLog(message, type) {
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry log-${type}`;
+                
+                const timestamp = new Date().toLocaleTimeString();
+                logEntry.textContent = `[${timestamp}] ${message}`;
+                
+                logContainer.appendChild(logEntry);
+                logContainer.scrollTop = logContainer.scrollHeight;
+            }
+            
+            // استخراج النطاق من الرابط
+            function getDomainFromUrl(url) {
+                try {
+                    const domain = new URL(url).hostname;
+                    return domain;
+                } catch (e) {
+                    return url.length > 30 ? url.substring(0, 30) + '...' : url;
+                }
+            }
+            
+            // التهيئة الأولية
+            updateWebhookList();
+            stopSendingBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
